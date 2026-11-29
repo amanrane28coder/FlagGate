@@ -7,6 +7,8 @@ Flagsmith flag changes on a self-hosted instance.
 
 **Track 3: Build on Open Source Flagsmith — PS5 + GTA 6.**
 
+**Demo video (2:03):** https://youtu.be/z92vbc7tRMA
+
 ## Live proof (verified Nov 27, 00:05 IST)
 
 - **Apply, proven live** — flag `checkout-cta` (id 1) created via the
@@ -17,7 +19,7 @@ Flagsmith flag changes on a self-hosted instance.
 - **Demo flip, proven live** — 12 identities checked: 8 serve control
   ("Buy now"), 4 serve variant_b. Demo pair: alice + eve. Demo serves
   200 on :8003.
-- **Tests: 104/104 pass** (VM + Mac). **One-command stack setup:**
+- **Tests: 109/109 pass** (VM + Mac). **One-command stack setup:**
   `docker-compose.yml` in this repo spins up the whole stack — admin,
   project and flag are 5 manual browser steps (see Setup).
 - **Not yet confirmed by a human click:** whether the sidebar audit-log /
@@ -36,10 +38,10 @@ Flagsmith flag changes on a self-hosted instance.
 - **Creativity** — the approval is a file (proposal YAML), the gate is
   deterministic and testable, and the applier verifies what the server
   published before it audits — it refuses to audit a lie.
-- **Demo video** — `VIDEO-SCRIPT.md`, ~2:10: cold-open flip → gap →
-  gate BLOCK → apply evidence.
+- **Demo video** — https://youtu.be/z92vbc7tRMA (2:03; script in
+  `VIDEO-SCRIPT.md`): cold-open flip → gap → gate BLOCK → apply evidence.
 - **Reuse** — `docker-compose.yml` (sanitized, CHANGE-ME secrets),
-  README, starter templates in `examples/`, 104/104 tests.
+  README, starter templates in `examples/`, 109/109 tests.
 
 ## The gap
 
@@ -220,7 +222,7 @@ live credentials (`--api-key` + `--env-key` + `--feature-id` +
   :8002), the update-flag endpoint exists in this build's schema with
   the exact request shape the applier sends, and the API enforces auth
   (401 without a key). The gate, probe runner, applier and log are all
-  green: 104/104 tests on VM + Mac.
+  green: 109/109 tests on VM + Mac.
 - **Not yet confirmed by a human click:** whether the sidebar
   audit-log / change-request entries ask for Enterprise (the gap
   premise). Flagsmith's own docs say they are Enterprise/Scale-Up-only;
@@ -318,7 +320,7 @@ audit.log            appended by apply.py runs (gitignored, never committed)
 
 ## Tests
 
-`./tests/run_tests.sh` — 104 checks, all real subprocess runs. The applier
+`./tests/run_tests.sh` — 109 checks, all real subprocess runs. The applier
 is tested against a tiny stdlib HTTP server that stands in for the
 Management API (records requests, enforces the Api-Key header, echoes
 weights back, and can be told to echo wrong weights — the applier must
